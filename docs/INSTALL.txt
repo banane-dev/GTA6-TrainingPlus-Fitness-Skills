@@ -1,16 +1,29 @@
-TrainingPlus 1.0 | GTA VI Fitness & Skills
+TrainingPlus 1.0.1 | GTA VI Fitness & Skills
 by banane-dev
 https://github.com/banane-dev/GTA6-TrainingPlus-Fitness-Skills
 
 REQUIREMENTS
 GTA VI Story Mode 1.0.2.1, x64, build 1794606036
-VODKA with native mods enabled and ViceHook (reference version 0.3.4)
+ViceHook API  |  Standalone / VISE
 
 INSTALL
-1. Close the game. Open Mods > Folders > Open folder in VODKA.
-2. Place TrainingPlus.asi and TrainingPlus.ini beside ViceHook.dll in mods.
-   If you already have an INI, replace only the ASI to keep your settings.
-3. Start Story Mode and check the Fitness app on the in-game phone.
+Close the game and extract the ZIP.
+
+Copy TrainingPlus.asi and TrainingPlus.ini together into one folder.
+
+VISE with its ViceHook bridge — use plugins beside the runner EXE. This includes
+VODKA Continued with VISE. LarpMoreBetter usually uses bin\plugins.
+
+Standalone ViceHook on VODKA, larp or another compatible runner — enable native
+mods and use the active mods folder containing ViceHook.dll.
+
+Keep your existing INI when updating.
+
+Load error 1114 or 126? Check that the selected loader provides ViceHook and
+that there is only one copy of this ASI. Check Vise.log for VISE or ViceHook.log
+for standalone ViceHook after restarting.
+
+Start Story Mode and check the Fitness app on the in-game phone.
 
 SETTINGS
 Edit TrainingPlus.ini with the game closed. Both characters use the same mode.
@@ -31,7 +44,7 @@ Stamina and Focus still drain during use. Saved levels persist even after
 you switch modes or uninstall. Use the earlier save to get old levels back.
 
 CHECK OR REMOVE
-After loading a save, check mods\ViceHook.log for TrainingPlus and your
+After loading a save, check Vise.log or ViceHook.log for TrainingPlus and your
 active mode. Restart the game after editing. To remove the plugin, close
 the game and delete only TrainingPlus.asi and TrainingPlus.ini.
 

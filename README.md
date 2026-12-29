@@ -1,6 +1,6 @@
 # TrainingPlus · GTA VI Fitness & Skills
 
-[**Download v1.0 (ZIP)**](https://github.com/banane-dev/GTA6-TrainingPlus-Fitness-Skills/releases/download/v1.0/TrainingPlus-1.0-VODKA.zip) · [ASI only](https://github.com/banane-dev/GTA6-TrainingPlus-Fitness-Skills/releases/download/v1.0/TrainingPlus.asi) · [Release notes](https://github.com/banane-dev/GTA6-TrainingPlus-Fitness-Skills/releases/tag/v1.0) · [Deutsch](docs/Deutsch.md) · [Français](docs/Francais.md)
+[**Download v1.0.1 (ZIP)**](https://github.com/banane-dev/GTA6-TrainingPlus-Fitness-Skills/releases/download/v1.0.1/TrainingPlus-1.0.1-VODKA.zip) · [ASI only](https://github.com/banane-dev/GTA6-TrainingPlus-Fitness-Skills/releases/download/v1.0.1/TrainingPlus.asi) · [Release notes](https://github.com/banane-dev/GTA6-TrainingPlus-Fitness-Skills/releases/tag/v1.0.1) · [Deutsch](docs/Deutsch.md) · [Français](docs/Francais.md)
 
 ![Maximum Strength, Cardio and Focus levels for Jason and Lucia](assets/TrainingPlus-Cover.jpg)
 
@@ -22,11 +22,15 @@ The Fitness app, gym controls, hunger, fatigue and weight alerts stay available.
 
 ## Install
 
-Designed for **GTA VI Story Mode 1.0.2.1** on Windows x64, build **1794606036**, with **VODKA** and **ViceHook**. The reference setup uses ViceHook 0.3.4. The plugin checks this game build before activating. Single-player only.
+**GTA VI Story Mode 1.0.2.1** on Windows x64 (build 1794606036). Single-player only. Use one ViceHook provider.
 
-1. Close the game and [download the release ZIP](https://github.com/banane-dev/GTA6-TrainingPlus-Fitness-Skills/releases/download/v1.0/TrainingPlus-1.0-VODKA.zip).
-2. In VODKA, open **Mods → Folders → Open folder**. Copy `TrainingPlus.asi` and `TrainingPlus.ini` directly into `mods` beside `ViceHook.dll`.
-3. Check that native mods and ViceHook are enabled in your profile. Launch Story Mode and open the phone's **Fitness** app to check your levels.
+1. Close the game and extract the ZIP.
+2. Copy `TrainingPlus.asi` and `TrainingPlus.ini` together into **one** folder.
+   - **VISE with its ViceHook bridge** — use `plugins` beside the runner EXE. This includes VODKA Continued with VISE. LarpMoreBetter usually uses `bin\plugins`.
+   - **Standalone ViceHook** on VODKA, larp or another compatible runner — enable native mods and use the active `mods` folder containing `ViceHook.dll`.
+3. Keep your existing INI when updating. Restart the game and load Story Mode. Open the Fitness app. The INI defaults to `Mode=KeepProgress`. Make a separate save before selecting `Mode=Maximum`. Higher levels persist in saved games.
+
+**Load error 1114 or 126?** Check that the selected loader provides ViceHook and that there is only one copy of this ASI. Check `Vise.log` for VISE or `ViceHook.log` for standalone ViceHook after restarting.
 
 Updating an existing setup? Replace only the ASI to preserve your INI. A first launch with just the ASI creates an INI with the same defaults as the ZIP. Both downloads use the same binary.
 
@@ -47,7 +51,7 @@ ShowWindowClosingWarning=0
 
 ## Troubleshooting
 
-- **No change in game?** Check `mods\ViceHook.log` after loading a save. Look for `TrainingPlus: KeepProgress active` or `TrainingPlus: Maximum active`. A build check by itself only confirms the game version.
+- **No change in game?** Check `Vise.log` or `ViceHook.log` after loading a save. Look for `TrainingPlus: KeepProgress active` or `TrainingPlus: Maximum active`. A build check by itself only confirms the game version.
 - **No active message?** Check the two INI values, your game's build and any other mod that alters workout timers or notifications. The plugin waits for both story characters and stops if the expected scripts differ.
 - **Settings didn't change?** Fully restart the game after editing the INI. A save reload alone can leave the old plugin running.
 - **Remove the mod** by closing the game and deleting only `TrainingPlus.asi` and `TrainingPlus.ini`.

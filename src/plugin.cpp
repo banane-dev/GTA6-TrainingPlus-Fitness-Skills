@@ -1,10 +1,10 @@
 #include "vice.hpp"
+#include "mod_host.hpp"
 #include "configuration.hpp"
 #include <cwchar>
 #include <iterator>
 
 namespace fit {
-static HMODULE self{};
 static Workouts workouts{};
 static Locator index{};
 static Settings settings{};
@@ -14,14 +14,12 @@ static U64 nextWarn{}, started{};
 static unsigned stable{};
 
 static bool configuration() {
-    wchar_t file[1024]{};
-    const DWORD n = GetModuleFileNameW(self,file,static_cast<DWORD>(std::size(file)));
-    wchar_t* name = n && n < std::size(file) ? std::wcsrchr(file,L'\\') : nullptr;
-    if (!name || wcscpy_s(name+1,std::size(file)-static_cast<size_t>(name+1-file),L"TrainingPlus.ini")) {
+    const auto file = modhost::ini(L"TrainingPlus");
+    if (file.empty()) {
         hook.log("TrainingPlus: could not locate TrainingPlus.ini next to the plugin. Stopping.");
         return false;
     }
-    return loadSettings(file,settings,hook.log);
+    return loadSettings(file.c_str(),settings,hook.log);
 }
 static void resetPlayer() {
     previous = {};
@@ -115,7 +113,7 @@ static void mainScript() {
     }
     started = GetTickCount64();
     nextWarn = started + 12000;
-    if (run) hook.log("TrainingPlus 1.0: verified build 1794606036, waiting for Story Mode.");
+    if (run) hook.log("TrainingPlus 1.0.1: verified build 1794606036, waiting for Story Mode.");
     for (;;) {
         const DWORD delay = run ? tick(image) : INFINITE;
         if (delay == INFINITE) run = false;
@@ -126,8 +124,7 @@ static void mainScript() {
 
 BOOL APIENTRY DllMain(HMODULE module, DWORD reason, LPVOID terminating) {
     if (reason == DLL_PROCESS_ATTACH) {
-        if (!fit::hook.bind()) return FALSE;
-        fit::self = module;
+        if (!fit::hook.bind() || !modhost::sameProvider(fit::hook.reg)) return FALSE;
         fit::hook.reg(module,fit::mainScript);
     } else if (reason == DLL_PROCESS_DETACH && !terminating && fit::hook.unreg) {
         fit::hook.unreg(module);
